@@ -1,1 +1,1 @@
-web: gunicorn registration_login.wsgi
+web: gunicorn registration_login.wsgi:application
