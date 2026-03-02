@@ -1,0 +1,287 @@
+{% extends 'reg/base.html' %}
+
+{% block title %}SecureAuth - Modern Authentication{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* Hero Section */
+    .hero {
+        padding: 5rem 2rem;
+        background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.05) 0%, transparent 50%);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 2rem;
+        font-size: 0.9rem;
+        color: var(--primary);
+        font-weight: 500;
+        animation: fadeDown 0.8s ease;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.5rem;
+        color: var(--text-main);
+        animation: fadeUp 0.8s ease 0.2s backwards;
+    }
+
+    .hero-title span {
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        line-height: 1.6;
+        animation: fadeUp 0.8s ease 0.4s backwards;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 4rem;
+        animation: fadeUp 0.8s ease 0.6s backwards;
+    }
+
+    /* Features Grid */
+    .features-section {
+        padding: 5rem 2rem;
+        background: white;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .feature-card {
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        background: var(--bg-body);
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .feature-card:hover {
+        background: white;
+        box-shadow: var(--shadow-xl);
+        border-color: var(--border);
+        transform: translateY(-5px);
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .feature-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-main);
+    }
+
+    .feature-desc {
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        padding: 4rem 2rem;
+        background: var(--text-main);
+        color: white;
+        text-align: center;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 800px;
+        margin: 0 auto;
+        gap: 2rem;
+    }
+
+    @media(min-width: 640px) {
+        .stats-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+        color: #9CA3AF;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media(max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">
+            <span style="width:8px;height:8px;background:var(--primary);border-radius:50%"></span>
+            v2.0 Now Available
+        </div>
+        <h1 class="hero-title">
+            Authentication <br>
+            <span>Reimagined.</span>
+        </h1>
+        <p class="hero-subtitle">
+            A beautiful, secure, and modern authentication system ready for your next project.
+            Built with Django and designed for humans.
+        </p>
+
+        <div class="hero-actions">
+            {% if request.session.user_id %}
+            <a href="{% url 'dashboard' %}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Go to
+                Dashboard &rarr;</a>
+            {% else %}
+            <a href="{% url 'register' %}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Get
+                Started Free</a>
+            <a href="{% url 'login' %}" class="btn btn-secondary" style="padding: 1rem 2rem; font-size: 1.1rem;">Live
+                Demo</a>
+            {% endif %}
+        </div>
+
+        <!-- Mockup Image / Illustration placeholder -->
+        <div
+            style="max-width: 1000px; margin: 0 auto; background: white; border-radius: 1rem; box-shadow: var(--shadow-xl); border: 1px solid var(--border); overflow: hidden; animation: fadeUp 1s ease 0.8s backwards;">
+            <div style="padding: 1rem; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem;">
+                <div style="width:12px;height:12px;border-radius:50%;background:#EF4444"></div>
+                <div style="width:12px;height:12px;border-radius:50%;background:#F59E0B"></div>
+                <div style="width:12px;height:12px;border-radius:50%;background:#10B981"></div>
+            </div>
+            <div
+                style="padding: 4rem 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; opacity: 0.5;">
+                <div style="height: 100px; background: var(--bg-body); border-radius: 0.5rem;"></div>
+                <div style="height: 100px; background: var(--bg-body); border-radius: 0.5rem;"></div>
+                <div style="height: 100px; background: var(--bg-body); border-radius: 0.5rem;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div>
+                <div class="stat-value">10k+</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div>
+                <div class="stat-value">99.9%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+            <div>
+                <div class="stat-value">0s</div>
+                <div class="stat-label">Latency</div>
+            </div>
+            <div>
+                <div class="stat-value">5.0</div>
+                <div class="stat-label">Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <h2 style="font-size: 2.25rem; margin-bottom: 1rem; color: var(--text-main);">Everything you need</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">We've handled all the complex details so you can
+                focus on building your product.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">Bank-grade Security</div>
+                <p class="feature-desc">We use industry-standard hashing and encryption to ensure your user data remains
+                    safe and private.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Lightning Fast</div>
+                <p class="feature-desc">Optimized database queries and minimal overhead mean your users never have to
+                    wait.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-title">Modern Design</div>
+                <p class="feature-desc">Clean, aesthetic, and fully responsive interface that looks great on any device.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

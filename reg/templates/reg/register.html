@@ -1,0 +1,299 @@
+{% extends 'reg/base.html' %}
+
+{% block title %}Create Account - SecureAuth{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* Full Page Split Layout */
+    .split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: calc(100vh - 73px);
+        /* Minus navbar */
+    }
+
+    /* Left Side: Brand/Art */
+    .brand-side {
+        background: var(--primary-gradient);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4rem;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .brand-side::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+        opacity: 0.3;
+    }
+
+    .brand-content {
+        position: relative;
+        z-index: 2;
+        max-width: 480px;
+    }
+
+    .brand-quote {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 2rem;
+    }
+
+    .brand-customer {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .customer-avatar {
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    /* Right Side: Form */
+    .form-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        background: white;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 400px;
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    .form-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .form-header h1 {
+        font-size: 1.875rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+        color: var(--text-muted);
+    }
+
+    /* Form Elements */
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 500;
+        color: var(--text-main);
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 0.875rem;
+        background: var(--text-main);
+        color: white;
+        border: none;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.1s;
+        margin-top: 1rem;
+    }
+
+    .btn-submit:hover {
+        background: black;
+    }
+
+    .auth-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .auth-link a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    /* Password Strength UI */
+    .password-strength {
+        height: 4px;
+        background: var(--bg-body);
+        margin-top: 0.5rem;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .strength-bar {
+        height: 100%;
+        width: 0;
+        transition: width 0.3s, background-color 0.3s;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .split-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .brand-side {
+            display: none;
+        }
+
+        .form-side {
+            padding: 4rem 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="split-layout">
+    <!-- Left: Branding -->
+    <div class="brand-side">
+        <div class="brand-content">
+            <div class="brand-quote">"SecureAuth has completely transformed how we manage user identities. It's fast,
+                secure, and incredibly easy to use."</div>
+            <div class="brand-customer">
+                <div class="customer-avatar">JS</div>
+                <div>
+                    <div style="font-weight:bold">Jane Smith</div>
+                    <div style="font-size:0.9rem;opacity:0.8">CTO at TechCorp</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="form-side">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>Create an account</h1>
+                <p>Start your 30-day free trial today.</p>
+            </div>
+
+            <form method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-input" placeholder="johndoe" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email address</label>
+                    <input type="email" name="email" class="form-input" placeholder="name@company.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First name</label>
+                        <input type="text" name="first_name" class="form-input" placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last name</label>
+                        <input type="text" name="last_name" class="form-input" placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" id="password" class="form-input" placeholder="••••••••"
+                        required>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirm_password" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign up</button>
+
+                <div class="auth-link">
+                    Already have an account? <a href="{% url 'login' %}">Log in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple strength indicator
+    const pwd = document.getElementById('password');
+    const bar = document.getElementById('strengthBar');
+
+    pwd.addEventListener('input', (e) => {
+        const val = e.target.value;
+        let health = 0;
+        if (val.length > 5) health += 30;
+        if (val.match(/[0-9]/)) health += 35;
+        if (val.match(/[^a-zA-Z0-9]/)) health += 35;
+
+        bar.style.width = health + '%';
+        if (health < 40) bar.style.backgroundColor = '#EF4444';
+        else if (health < 80) bar.style.backgroundColor = '#F59E0B';
+        else bar.style.backgroundColor = '#10B981';
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,220 @@
+{% extends 'reg/base.html' %}
+
+{% block title %}Dashboard - SecureAuth{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .dashboard-header {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .welcome h1 {
+        font-size: 1.875rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 0.25rem;
+    }
+
+    .welcome p {
+        color: var(--text-muted);
+    }
+
+    .user-avatar-large {
+        width: 64px;
+        height: 64px;
+        background: var(--primary-gradient);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        font-weight: 700;
+        box-shadow: var(--shadow-md);
+    }
+
+    .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .card-label {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .card-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-main);
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: #DCFCE7;
+        color: #166534;
+    }
+
+    .info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .info-key {
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .info-val {
+        color: var(--text-main);
+        font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+        .header-content {
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="dashboard-header">
+    <div class="container">
+        <div class="header-content">
+            <div class="welcome">
+                <h1>Dashboard</h1>
+                <p>Manage your account and view your statistics.</p>
+            </div>
+            <div class="user-avatar-large">
+                {{ user.username|slice:":1"|upper }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Quick Stats -->
+    <div class="grid-layout">
+        <div class="card">
+            <div class="card-label">Account Status</div>
+            <div class="card-value">
+                {% if user.is_active %}
+                <span class="status-badge">● Active</span>
+                {% else %}
+                <span class="status-badge" style="background:#FEE2E2;color:#991B1B">Inactive</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Member Since</div>
+            <div class="card-value">{{ user.date_joined|date:"M d, Y" }}</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Last Login</div>
+            <div class="card-value">
+                {% if user.last_login %}
+                {{ user.last_login|date:"M d, Y" }}
+                {% else %}
+                --
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- User Details -->
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+        <!-- Left: Details -->
+        <div class="card">
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Profile Information</h3>
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="info-key">Username</span>
+                    <span class="info-val">@{{ user.username }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-key">Email Address</span>
+                    <span class="info-val">{{ user.email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-key">Full Name</span>
+                    <span class="info-val">
+                        {% if user.first_name %}{{ user.first_name }} {{ user.last_name }}{% else %}<span
+                            style="color:var(--text-light)">Not set</span>{% endif %}
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-key">User ID</span>
+                    <span class="info-val">UID-{{ user.id }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="card" style="align-self: start;">
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Quick Actions</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn btn-primary" style="width: 100%;">Edit Profile</button>
+                <button class="btn btn-secondary" style="width: 100%;">Change Password</button>
+                <div style="height: 1px; background: var(--border); margin: 0.5rem 0;"></div>
+                <a href="{% url 'logout' %}" class="btn btn-secondary"
+                    style="width: 100%; color: #EF4444; border-color: #FCA5A5;">
+                    Sign Out
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
